@@ -11,18 +11,18 @@ cd extension
 npm run pack:store
 ```
 
-Outputs in `extension/dist/store/`:
+Outputs in `dist/store/`:
 - `themespace-companion-chrome.zip` — upload to **Chrome Web Store** (and optionally Microsoft Edge Add-ons)
 - `themespace-companion-firefox.zip` — upload to **Firefox Add-ons (AMO)**
 - `themespace-companion-source.zip` — upload as the **Source Code** archive on AMO
 
-Visual assets in `extension/store/assets/` (regenerate anytime with `npm run store:assets`):
+Visual assets in `store/assets/` (regenerate anytime with `npm run store:assets`):
 - `1-recolor-sites.png` (1280×800)
 - `2-live-studio-sync.png` (1280×800)
 - `3-pick-up-theme.png` (1280×800)
 - `4-integrations-connected.png` (1280×800)
 - `promo-440x280.png` (440×280 — Chrome Web Store small promo tile)
-- Icon: `extension/static/icons/icon-128.png` (128×128)
+- Icon: `static/icons/icon-128.png` (128×128)
 
 ---
 
@@ -89,8 +89,8 @@ Portal: https://chrome.google.com/webstore/devconsole (one-time $5 registration 
 Portal: https://addons.mozilla.org/developers/addon/submit/distribution (Free)
 
 - **Distribution:** Choose **On this site** (listed on AMO with automatic updates) — or **On your own** if you also want a signed `.xpi` for direct download on `themespace.app`.
-- **Upload file:** `extension/dist/store/themespace-companion-firefox.zip`
-- **Does your add-on require source code submission?** **Yes** — upload `extension/dist/store/themespace-companion-source.zip`.
+- **Upload file:** `dist/store/themespace-companion-firefox.zip`
+- **Does your add-on require source code submission?** **Yes** — upload `dist/store/themespace-companion-source.zip`.
 - **Notes to Reviewer (copy-paste):**
 
 ```text
@@ -106,11 +106,11 @@ Exact commands to reproduce dist/firefox/ from the attached source archive:
   npm run build
 
 Output directory to compare:
-  extension/dist/firefox/
+  dist/firefox/
 
 Notes:
 - Shared pure-TypeScript theme schema and palette utilities are imported from core/lib/ (included in the source archive).
 - Release builds only communicate with https://themespace.app (no localhost permissions or test hooks).
 - Data collection: required none; optional websiteContent and browsingActivity, requested only when the user turns on preset sync (an edited scan can hold a site's colors and name). Sent only to themespace.app, to the user's own account.
-- Typefaces in fonts/ are unmodified open-licensed WOFF2 files copied from web/public/typefaces/ (in the source archive).
+- Typefaces in fonts/ are unmodified open-licensed WOFF2 files copied from core/typefaces/ (in the source archive).
 ```

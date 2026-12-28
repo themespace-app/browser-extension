@@ -1,5 +1,5 @@
 // Captures store listing screenshots (1280x800) and Chrome small promo tile (440x280)
-// into extension/store/assets/.
+// into store/assets/.
 import { chromium } from "playwright-core";
 import { createServer } from "node:http";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";

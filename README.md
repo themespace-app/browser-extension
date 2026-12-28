@@ -1,4 +1,9 @@
-# ThemeSpace Companion
+<a href="https://themespace.app"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/browser-extension-dark.svg"><img src="docs/readme/browser-extension-light.svg" width="100%" alt="ThemeSpace Companion: your theme on any website"></picture></a>
+
+<p>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/license-dark.svg"><img src="docs/readme/license-light.svg" height="22" alt="license: MIT"></picture></a>
+  <a href="https://themespace.app/explore"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/themes-dark.svg"><img src="docs/readme/themes-light.svg" height="22" alt="themes: 425"></picture></a>
+</p>
 
 A browser extension that shows websites in your ThemeSpace themes, picks up a
 website's colors as a theme, and syncs with [themespace.app](https://themespace.app).
@@ -98,6 +103,8 @@ Scans stay on your device until you choose to open them in ThemeSpace.
 
 ## Develop
 
+Clone it with `--recurse-submodules`, for [core](https://github.com/themespace-app/core).
+
 ```bash
 npm ci
 npm run build        # release builds: dist/chrome and dist/firefox
@@ -120,7 +127,7 @@ npm run e2e:real     # apply, revert, and scan on public sites (test-only broad 
 To use a local ThemeSpace, make a development build, choose Change in the
 popup footer, and enter the dev server address. Release builds only talk to
 themespace.app. The shared theme model and palette code are bundled from
-`../core/lib`, not copied.
+`core/lib`, not copied.
 
 ## Limits
 
@@ -132,3 +139,7 @@ themespace.app. The shared theme model and palette code are bundled from
 - Closed shadow roots can't be recolored.
 - Pinned sites show their own colors for a moment while the page loads,
   because the engine starts once the page is ready.
+
+## License
+
+[MIT](LICENSE). The typefaces keep [their own licenses](core/THIRD_PARTY_NOTICES.md).

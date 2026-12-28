@@ -1,4 +1,4 @@
-import { parseTheme, resolve, type Appearance, type Theme } from "../../../core/lib/theme";
+import { parseTheme, resolve, type Appearance, type Theme } from "../../core/lib/theme";
 import type {
   AppearanceChoice,
   DayNight,

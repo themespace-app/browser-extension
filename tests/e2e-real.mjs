@@ -8,7 +8,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-// Pixel diffs use the web app's sharp; this script is a dev tool, not a dependency.
+// Pixel diffs use the website's sharp, so run this where the website has the extension.
 const sharp = createRequire(join(root, "../web/package.json"))("sharp");
 /** Share of pixels whose lightness passes a test. */
 async function share(buf, test) {

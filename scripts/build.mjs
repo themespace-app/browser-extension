@@ -131,7 +131,7 @@ async function copyStatic(outdir) {
   await cp(join(root, "static"), outdir, { recursive: true });
   // Typefaces ship with the extension, each with its license, so showing one
   // never contacts a font host.
-  await cp(join(root, "../core/typefaces"), join(outdir, "fonts"), {
+  await cp(join(root, "core/typefaces"), join(outdir, "fonts"), {
     recursive: true,
   });
   await cp(join(root, "src/popup/popup.html"), join(outdir, "popup.html"));
@@ -223,7 +223,7 @@ async function writeZip(srcDir, destFile) {
   await writeZipEntries(entries, destFile);
 }
 async function writeSourceZip(destFile) {
-  const repoRoot = resolve(root, "..");
+  const repoRoot = root;
   const entries = [];
   const addFile = async (relPath) => {
     entries.push({ name: relPath, raw: await readFile(join(repoRoot, relPath)) });
@@ -236,15 +236,15 @@ async function writeSourceZip(destFile) {
       });
   };
   for (const f of [
-    "extension/package.json",
-    "extension/package-lock.json",
-    "extension/tsconfig.json",
-    "extension/README.md",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "README.md",
   ])
     await addFile(f);
-  await addDir("extension/scripts");
-  await addDir("extension/src");
-  await addDir("extension/static");
+  await addDir("scripts");
+  await addDir("src");
+  await addDir("static");
   await addDir("core/lib");
   await addFile("core/LICENSE");
   await addDir("core/typefaces");
@@ -254,13 +254,12 @@ async function writeSourceZip(destFile) {
       `# Reproducing ThemeSpace Companion (${pkg.version})\n\n` +
         `Requirements: Node.js 22.13+ (or 24.x) and npm.\n\n` +
         `\`\`\`bash\n` +
-        `cd extension\n` +
         `npm ci\n` +
         `npm run build\n` +
         `\`\`\`\n\n` +
         `Outputs:\n` +
-        `- Firefox: \`extension/dist/firefox/\`\n` +
-        `- Chromium: \`extension/dist/chrome/\`\n\n` +
+        `- Firefox: \`dist/firefox/\`\n` +
+        `- Chromium: \`dist/chrome/\`\n\n` +
         `The shared theme schema and palette helpers are imported directly from \`core/lib/\`.\n`,
       "utf8",
     ),
@@ -317,7 +316,7 @@ if (watch) {
     fsWatch(target, { recursive: target.endsWith("static") }, syncAssets);
   }
   console.log(
-    "[watch] Watching extension/src & static — Chrome unpacked dist/chrome will auto-reload on edits.",
+    "[watch] Watching src & static — Chrome unpacked dist/chrome will auto-reload on edits.",
   );
 }
 if (!watch && sourceZip) {

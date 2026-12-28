@@ -2,7 +2,7 @@ import {
   fontRoles,
   type FontFamilies,
   type FontRole,
-} from "../../../core/lib/fonts";
+} from "../../core/lib/fonts";
 import { Faces, faceStack } from "../ui/faces";
 import { allElements, isSkipped } from "./collect";
 
