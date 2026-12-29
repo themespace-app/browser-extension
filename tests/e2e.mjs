@@ -724,7 +724,7 @@ try {
       const ui = await context.newPage();
       await ui.setViewportSize({ width: 360, height: 600 });
       await ui.goto(`chrome-extension://${id}/popup.html?tab=${tabId}`);
-      await ui.getByRole("button", { name: "Yours" }).click();
+      await ui.getByRole("button", { name: "Mine", exact: true }).click();
       await ui.getByRole("button", { name: /Night Picked up|Night Picked from/ }).first().click();
       await page.waitForFunction(
         () =>
@@ -1008,7 +1008,7 @@ try {
     await ui.getByRole("option", { name: "Sarabun" }).waitFor();
     assert.equal(await ui.getByRole("option", { name: "Rubik", exact: true }).count(), 0);
     await ui.keyboard.press("Home");
-    await ui.getByRole("button", { name: "Yours", exact: true }).click();
+    await ui.getByRole("button", { name: "Mine", exact: true }).click();
     const woff = await readFile(join(root, "dist/chrome/fonts/press-start-2p-latin-400-normal.woff2"));
     const add = async (name, buffer) => {
       const [chooser] = await Promise.all([ui.waitForEvent("filechooser"), ui.getByRole("button", { name: "Add font files" }).click()]);
@@ -1028,7 +1028,7 @@ try {
     await ui.keyboard.press("Enter");
     await tab.waitForFunction(() => /"Some Installed Font"/.test(getComputedStyle(document.getElementById("b")).fontFamily));
     await open();
-    await ui.getByRole("button", { name: "Yours", exact: true }).click();
+    await ui.getByRole("button", { name: "Mine", exact: true }).click();
     await ui.getByRole("button", { name: "Remove Corner Store" }).click();
     await ui.getByRole("option", { name: "Corner Store" }).waitFor({ state: "detached" });
     assert.deepEqual(await call({ type: "own-fonts" }), []);

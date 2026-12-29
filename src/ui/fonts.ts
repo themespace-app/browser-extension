@@ -49,7 +49,7 @@ const categories: [Group, string][] = [
   ["display", "Display"],
   ["hand", "Script"],
   ["mono", "Mono"],
-  ["own", "Yours"],
+  ["own", "Mine"],
 ];
 const names: Record<string, string> = {
   "system-ui": "System sans",

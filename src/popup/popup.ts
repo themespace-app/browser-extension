@@ -102,7 +102,7 @@ function entries(): ThemeEntry[] {
     detail: theme.parent
       ? `From ${theme.parent.name}`
       : theme.description.replace(/ with ThemeSpace Companion\.$/, "") ||
-        "Yours",
+        "Mine",
   }));
   const community = library.community.map((row): ThemeEntry => ({
     ref: { kind: "public", id: row.id },

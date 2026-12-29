@@ -1188,7 +1188,7 @@ class Panel {
       });
     const groups: [string, [string, string][]][] = [
       [
-        "Yours",
+        "Mine",
         list(
           library.picked.map((theme) => ({
             ref: { kind: "picked", id: theme.id },
